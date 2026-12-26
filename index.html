@@ -4,204 +4,814 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10251d">
-<title>Christmas Wonderland 3.0 | Greeting Card Studio</title>
+<meta name="theme-color" content="#09251d">
+<title>Christmas Wonderland 4.0</title>
+
 <style>
-:root{--ink:#17372b;--cream:#fff8e9;--red:#b52e3c;--gold:#e6bd68;--green:#176044}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#20352b;background:radial-gradient(circle at top,#285b46,#0b2119 65%);min-height:100vh}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-header{position:sticky;top:0;z-index:20;background:#10251deF;color:#fff;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff22}
-.brand{font-family:Georgia,serif;font-size:20px;font-weight:bold;color:#f5d58b}
-nav{display:flex;gap:8px;flex-wrap:wrap}
-nav a{color:#fff;text-decoration:none;font-size:12px;padding:7px 9px;border-radius:20px;background:#ffffff14}
-main{max-width:1200px;margin:auto;padding:22px 14px 50px}
-.hero{text-align:center;color:#fff;padding:22px 10px 28px}
-.hero h1{font:clamp(30px,6vw,54px) Georgia,serif;margin:0 0 8px;color:#ffe2a0;text-shadow:0 4px 18px #0008}
-.hero p{margin:0;color:#e7f2e9}
-.layout{display:grid;grid-template-columns:minmax(280px,390px) minmax(280px,1fr);gap:18px;align-items:start}
-.panel{background:#fffaf0;border:1px solid #e7d8b8;border-radius:18px;padding:16px;box-shadow:0 12px 35px #0003;margin-bottom:16px}
-.panel h2{font:22px Georgia,serif;color:#174532;margin:0 0 13px}
-.panel h3{font-size:14px;margin:15px 0 8px;color:#174532}
-.field{display:grid;gap:5px;margin:10px 0}
-label{font-size:12px;font-weight:bold;color:#385849}
-input[type=text],textarea,select{width:100%;border:1px solid #d5c6a5;border-radius:9px;padding:10px;background:white;color:#20352b}
-textarea{min-height:78px;resize:vertical}
-input[type=color]{width:100%;height:38px;border:1px solid #d5c6a5;border-radius:9px;background:white;padding:3px}
-input[type=range]{width:100%;accent-color:#176044}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.row>*{flex:1}
-.btn{border:0;border-radius:10px;padding:10px 13px;background:#176044;color:white;font-weight:bold;font-size:13px}
-.btn.secondary{background:#e9dfca;color:#234333}
-.btn.red{background:#b52e3c}
-.btn.gold{background:#b88932;color:#fff}
-.btn:disabled{opacity:.4;cursor:not-allowed}
-.templates{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.template{border:2px solid transparent;border-radius:10px;padding:10px;text-align:left;background:#f0e7d5;color:#244536;font-size:12px}
-.template.active{border-color:#b88932;background:#fff2cf}
-.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-.swatch{height:54px;border:2px solid #fff;border-radius:9px;box-shadow:0 0 0 1px #cbbd9f;cursor:pointer}
-.stickers{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-.sticker{font-size:25px;padding:7px 2px;border:1px solid #dfd2b7;border-radius:9px;background:#fff;text-align:center}
-.sticker:active{transform:scale(.95)}
-.preview-panel{position:sticky;top:75px}
-.preview-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.stage{min-height:420px;border-radius:15px;background:linear-gradient(135deg,#d6e6d7,#f5e8ca);display:grid;place-items:center;padding:20px;overflow:hidden;position:relative}
-.card-shell{width:min(100%,560px);perspective:1200px;filter:drop-shadow(0 16px 15px #172b1d55)}
-.card{position:relative;width:100%;aspect-ratio:1.42/1;border-radius:7px;overflow:hidden;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1);background:#174b38;color:#fff8e9;box-shadow:inset 0 0 0 7px #ffffff20,inset 0 0 0 10px #e5c477}
-.card.opened{transform:rotateY(-7deg) rotateX(2deg) scale(1.015)}
-.card:before{content:"";position:absolute;inset:13px;border:1px solid #f0d28c88;pointer-events:none;z-index:1}
-.card-content{position:absolute;inset:7%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;z-index:2;pointer-events:none;overflow:hidden}
-.card h2{font:clamp(22px,5vw,42px) Georgia,serif;color:#ffe3a0;margin:0 0 10px;text-shadow:0 2px 4px #0006;max-width:95%;overflow-wrap:anywhere}
-.card .to{font-size:clamp(10px,2vw,14px);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
-.card .message{font:clamp(12px,2.2vw,18px) Georgia,serif;line-height:1.45;white-space:pre-wrap;max-width:88%;overflow-wrap:anywhere}
-.card .from{font-size:clamp(10px,1.8vw,14px);margin-top:14px;color:#ffe3a0}
-.card .decor{position:absolute;z-index:3;touch-action:none;user-select:none;cursor:grab;line-height:1;transform-origin:center}
-.card .decor.selected{outline:1px dashed #ffe3a0;outline-offset:4px}
-.card .secret{position:absolute;inset:0;z-index:8;background:linear-gradient(135deg,#b52e3c,#6f1728);display:none;align-items:center;justify-content:center;text-align:center;padding:12%;font:clamp(18px,4vw,30px) Georgia,serif;color:#fff4d7}
-.card.secret-visible .secret{display:flex}
-.snow{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:hidden}
-.flake{position:absolute;top:-20px;color:#fff;opacity:.8;animation:fall linear infinite}
-@keyframes fall{to{transform:translateY(520px) rotate(360deg)}}
-@keyframes twinkle{0%,100%{opacity:.55}50%{opacity:1}}
-.lights{position:absolute;top:4%;left:8%;right:8%;height:12px;z-index:4;display:flex;justify-content:space-around}
-.lights i{width:8px;height:8px;border-radius:50%;background:#ffe27a;box-shadow:0 0 12px #ffe27a;animation:twinkle 1s infinite}
-.card.folded{transform:rotateY(0) scaleX(.04);opacity:.25}
-.card.opened{opacity:1}
-.toolbar{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
-.layer-list{display:grid;gap:6px}
-.layer-item{display:flex;align-items:center;gap:6px;background:#f1e8d7;padding:7px;border-radius:8px;font-size:12px}
-.layer-item span{flex:1}
-.status{font-size:12px;color:#42614f;min-height:18px;margin-top:8px}
-small.hint{color:#6b786c;font-size:11px;line-height:1.4}
-footer{text-align:center;color:#dce9dd;font-size:12px;padding:18px}
-@media(max-width:820px){.layout{grid-template-columns:1fr}.preview-panel{position:static}.stage{min-height:300px}.brand{font-size:17px}header{align-items:flex-start;flex-direction:column}}
-@media(max-width:420px){main{padding:12px 9px 35px}.panel{padding:12px}.stage{padding:10px;min-height:260px}.stickers{grid-template-columns:repeat(6,1fr)}}
+:root {
+  --gold:#ffd778;
+  --dark:#09251d;
+  --panel:#12372b;
+  --cream:#fff5df;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  min-height:100vh;
+  color:white;
+  font-family:system-ui,Arial,sans-serif;
+  background:radial-gradient(circle at top,#28583e,#09251d 65%);
+}
+header {
+  text-align:center;
+  padding:25px 12px;
+}
+header h1 {
+  color:var(--gold);
+  font-family:Georgia,serif;
+  font-size:clamp(30px,7vw,48px);
+  margin:0;
+}
+header p {color:#d8e7dc}
+main {
+  width:min(1150px,95%);
+  margin:auto;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:16px;
+  align-items:start;
+}
+.panel {
+  background:#12372bf2;
+  border:1px solid #52735d;
+  border-radius:17px;
+  padding:16px;
+  box-shadow:0 10px 30px #0005;
+  min-width:0;
+}
+h2,h3 {color:var(--gold)}
+h2 {font-size:19px;margin-top:0}
+h3 {font-size:15px}
+.card {
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  min-height:490px;
+  aspect-ratio:4/5;
+  max-height:690px;
+  border-radius:12px;
+  padding:45px 9%;
+  background:linear-gradient(140deg,#fff9e9,#f0d8ae);
+  color:#273a30;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  box-shadow:0 12px 30px #0007;
+  transition:transform .5s;
+}
+.card:before {
+  content:"";
+  position:absolute;
+  inset:13px;
+  border:2px dashed #c49a56;
+  border-radius:8px;
+  pointer-events:none;
+  z-index:-1;
+}
+.card.opening {
+  transform:perspective(900px) rotateY(-14deg) scale(.96);
+}
+.card-title {
+  font:clamp(34px,6vw,58px)/1.1 Georgia,serif;
+  color:#a32e3d;
+  margin:17px 0;
+  overflow-wrap:anywhere;
+  z-index:2;
+}
+.eyebrow {
+  font-size:11px;
+  letter-spacing:3px;
+  color:#987043;
+  z-index:2;
+}
+.recipient,.sender,.message {z-index:2}
+.recipient {font-size:14px}
+.message {
+  font:20px/1.5 Georgia,serif;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.sender {margin-top:25px;font-weight:bold}
+.lights {
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:18px;
+  z-index:3;
+  background:radial-gradient(circle,#fff6b0 0 4px,transparent 5px) 0 0/34px 18px repeat-x;
+  animation:twinkle .8s infinite alternate;
+}
+@keyframes twinkle {
+  to {opacity:.35;filter:brightness(1.8)}
+}
+.snow {
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:1;
+}
+.flake {
+  position:absolute;
+  top:-15px;
+  color:white;
+  animation:fall linear infinite;
+}
+@keyframes fall {
+  to {transform:translateY(530px) translateX(35px) rotate(360deg)}
+}
+.sticker {
+  position:absolute;
+  z-index:5;
+  transform:translate(-50%,-50%);
+  cursor:grab;
+  touch-action:none;
+  user-select:none;
+  line-height:1;
+}
+.sticker.selected {
+  outline:2px dashed #e63946;
+  outline-offset:5px;
+}
+.secret {
+  position:absolute;
+  z-index:8;
+  bottom:25px;
+  left:8%;
+  right:8%;
+  background:#fff5df;
+  color:#8b2535;
+  padding:10px;
+  border-radius:9px;
+  font-weight:bold;
+}
+.toolbar,.actions,.row {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:10px;
+}
+button {
+  padding:10px 12px;
+  border:0;
+  border-radius:9px;
+  background:var(--gold);
+  color:#183126;
+  font-weight:700;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+button.secondary {
+  background:#285440;
+  color:white;
+  border:1px solid #688a70;
+}
+button.danger {background:#a62d3b;color:white}
+.toolbar button,.actions button,.row button {flex:1}
+.group {
+  border-top:1px solid #42664e;
+  padding-top:12px;
+  margin-top:12px;
+}
+.field {
+  display:grid;
+  gap:5px;
+  margin-bottom:11px;
+}
+label {font-size:12px;color:#d4e3d6}
+input:not([type=range]),textarea,select {
+  width:100%;
+  padding:10px;
+  background:#09251d;
+  border:1px solid #52735d;
+  color:white;
+  border-radius:8px;
+  font:inherit;
+}
+textarea {min-height:85px;resize:vertical}
+input[type=range] {width:100%;accent-color:var(--gold)}
+.themes,.stickers {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:7px;
+}
+.stickers {grid-template-columns:repeat(6,1fr)}
+.stickers button {font-size:22px;padding:7px 2px}
+.themes button {font-size:12px;padding:9px 3px}
+.hint {font-size:11px;color:#c4d7c9;line-height:1.5}
+#toast {
+  display:none;
+  position:fixed;
+  z-index:20;
+  bottom:18px;
+  left:50%;
+  transform:translateX(-50%);
+  background:white;
+  color:#12372b;
+  padding:11px 17px;
+  border-radius:25px;
+  font-weight:bold;
+  max-width:90%;
+}
+@media(max-width:780px) {
+  main {grid-template-columns:1fr}
+  .card {min-height:430px}
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    animation-duration:.01ms!important;
+    transition:none!important;
+  }
+}
 </style>
 </head>
+
 <body>
-<header><div class="brand">❄ Christmas Wonderland 3.0</div><nav><a href="#studio">Studio</a><a href="#preview">Preview</a><a href="#export">Save Card</a></nav></header>
+
+<header>
+<h1>🎄 Christmas Wonderland</h1>
+<p>Create your own magical Christmas greeting card ✨</p>
+</header>
+
 <main>
-<section class="hero"><h1>Make a Little Christmas Magic</h1><p>Design, decorate, personalise and share your own festive greeting card.</p></section>
-<div class="layout">
-<section id="studio">
-<div class="panel">
-<h2>🎄 Card Studio</h2>
-<div class="field"><label for="recipient">Recipient's name</label><input id="recipient" type="text" maxlength="45" value="Dear Friend"></div>
-<div class="field"><label for="heading">Card heading</label><input id="heading" type="text" maxlength="55" value="Merry Christmas!"></div>
-<div class="field"><label for="message">Personal message</label><textarea id="message" maxlength="350">May your days be filled with love, laughter and the magic of Christmas. Wishing you a joyful holiday season!</textarea></div>
-<div class="field"><label for="sender">From</label><input id="sender" type="text" maxlength="45" value="With love"></div>
-<div class="row"><button class="btn secondary" id="undo">↶ Undo</button><button class="btn secondary" id="redo">↷ Redo</button><button class="btn secondary" id="surprise">✨ Surprise me</button></div>
-<h3>Choose a template</h3><div class="templates" id="templates"></div>
-<h3>Typography</h3>
-<div class="field"><label for="font">Font style</label><select id="font"><option value="Georgia,serif">Elegant Serif</option><option value="cursive">Festive Cursive</option><option value="Arial,sans-serif">Modern Sans</option><option value="'Trebuchet MS',sans-serif">Friendly</option><option value="'Courier New',monospace">Classic Typewriter</option></select></div>
-<div class="field"><label for="size">Message size <output id="sizeOut">18</output>px</label><input id="size" type="range" min="12" max="28" value="18"></div>
-<div class="field"><label for="align">Text alignment</label><select id="align"><option value="center">Center</option><option value="left">Left</option><option value="right">Right</option></select></div>
+
+<section class="panel">
+<h2>🎁 Live Christmas Preview</h2>
+
+<article class="card" id="card">
+<div class="lights" id="lights"></div>
+<div class="snow" id="snow"></div>
+
+<div class="eyebrow">A LITTLE CHRISTMAS MAGIC</div>
+<div class="recipient" id="pRecipient">For someone special</div>
+<h2 class="card-title" id="pTitle">Merry Christmas!</h2>
+<div class="message" id="pMessage">
+May your days be filled with love, laughter and beautiful memories.
+</div>
+<div class="sender" id="pSender">With love, Your Name</div>
+</article>
+
+<div class="toolbar">
+<button class="secondary" id="open">✨ Open Card</button>
+<button class="secondary" id="snowToggle">❄ Snow: ON</button>
+<button class="secondary" id="lightToggle">💡 Lights: ON</button>
+</div>
+
+<div class="group">
+<h3>Export your greeting</h3>
+<div class="actions">
+<button id="download">⬇ Download PNG</button>
+<button id="share" class="secondary">↗ Share</button>
+<button id="undo" class="secondary">↶ Undo</button>
+<button id="redo" class="secondary">↷ Redo</button>
+<button id="surprise" class="secondary">🎁 Surprise Me</button>
+<button id="reset" class="danger">Reset</button>
+</div>
+<p class="hint">Your work is automatically saved in this browser.</p>
+</div>
+</section>
+
+<aside class="panel">
+
+<div class="group">
+<h3>1. Personalise your greeting</h3>
+
+<div class="field">
+<label for="recipient">Recipient</label>
+<input id="recipient" value="someone special" maxlength="60">
+</div>
+
+<div class="field">
+<label for="heading">Greeting heading</label>
+<input id="heading" value="Merry Christmas!" maxlength="70">
+</div>
+
+<div class="field">
+<label for="message">Your message</label>
+<textarea id="message" maxlength="500">May your days be filled with love, laughter and beautiful memories.</textarea>
+</div>
+
+<div class="field">
+<label for="sender">From</label>
+<input id="sender" value="Your Name" maxlength="60">
+</div>
+
+<div class="field">
+<label for="font">Font style</label>
+<select id="font">
+<option value="Georgia,serif">Elegant Serif</option>
+<option value="system-ui,sans-serif">Modern</option>
+<option value="cursive">Handwritten</option>
+</select>
+</div>
+
+<div class="field">
+<label for="size">Message size</label>
+<input type="range" id="size" min="14" max="28" value="20">
+</div>
+
+<div class="field">
+<label for="alignment">Text alignment</label>
+<select id="alignment">
+<option value="center">Center</option>
+<option value="left">Left</option>
+<option value="right">Right</option>
+</select>
+</div>
+</div>
+
+<div class="group">
+<h3>2. Christmas themes</h3>
+<div class="themes" id="themes">
+<button data-theme="classic">Classic</button>
+<button data-theme="berry">Berry</button>
+<button data-theme="forest">Forest</button>
+<button data-theme="midnight">Midnight</button>
+<button data-theme="candy">Candy</button>
+<button data-theme="ice">Ice</button>
+<button data-theme="gold">Golden</button>
+<button data-theme="plum">Plum</button>
+</div>
+</div>
+
+<div class="group">
+<h3>3. Christmas decorations</h3>
+<div class="stickers" id="stickerPicker">
+<button data-emoji="🎄">🎄</button>
+<button data-emoji="⭐">⭐</button>
+<button data-emoji="🎁">🎁</button>
+<button data-emoji="❄️">❄️</button>
+<button data-emoji="🔔">🔔</button>
+<button data-emoji="🦌">🦌</button>
+<button data-emoji="⛄">⛄</button>
+<button data-emoji="🍭">🍭</button>
+<button data-emoji="🕯️">🕯️</button>
+<button data-emoji="❤️">❤️</button>
+<button data-emoji="✨">✨</button>
+<button data-emoji="🍪">🍪</button>
+</div>
+
+<p class="hint">Tap a sticker to add it. Drag it on the card to reposition it.</p>
+
+<div class="field">
+<label for="stickerSize">Sticker size</label>
+<input id="stickerSize" type="range" min="20" max="75" value="38">
+</div>
+
 <div class="row">
-<div class="field"><label for="bgColor">Background colour</label><input id="bgColor" type="color" value="#174b38"></div>
-<div class="field"><label for="textColor">Message colour</label><input id="textColor" type="color" value="#fff8e9"></div>
-<div class="field"><label for="headColor">Heading colour</label><input id="headColor" type="color" value="#ffe3a0"></div>
+<button class="secondary" id="rotate">↻ Rotate</button>
+<button class="secondary" id="front">Bring forward</button>
+<button class="secondary" id="back">Send backward</button>
 </div>
-<h3>Illustrated backgrounds</h3><div class="swatches" id="backgrounds"></div>
-<h3>Decorations — tap to add</h3><div class="stickers" id="stickers"></div>
-<small class="hint">Tap a decoration to add it. Drag it on the card to move. Select it to recolour, resize, rotate or remove it.</small>
-<h3>Selected decoration</h3>
-<div class="field"><label for="stickerColor">Sticker colour</label><input id="stickerColor" type="color" value="#ffffff"></div>
-<div class="field"><label for="stickerSize">Sticker size <output id="stickerSizeOut">38</output>px</label><input id="stickerSize" type="range" min="18" max="100" value="38"></div>
-<div class="field"><label for="stickerRotate">Rotation <output id="rotateOut">0</output>°</label><input id="stickerRotate" type="range" min="-180" max="180" value="0"></div>
-<div class="toolbar"><button class="btn secondary" id="front">Bring forward</button><button class="btn secondary" id="back">Send backward</button><button class="btn red" id="removeSticker">Remove</button><button class="btn secondary" id="clearStickers">Clear all</button></div>
-<h3>Layers</h3><div class="layer-list" id="layers"><small class="hint">No decorations added yet.</small></div>
+<div class="row">
+<button class="secondary" id="remove">Remove selected</button>
+<button class="secondary" id="clear">Clear stickers</button>
 </div>
-<div class="panel">
-<h2>✨ Magic effects</h2>
-<div class="row"><button class="btn" id="snowToggle">❄ Snowfall: ON</button><button class="btn gold" id="lightsToggle">✦ Lights: ON</button></div>
-<div class="row" style="margin-top:8px"><button class="btn secondary" id="openCard">Open card</button><button class="btn secondary" id="closeCard">Close card</button></div>
-<div class="field"><label for="secretText">Secret message</label><textarea id="secretText" maxlength="180">You make every season brighter. Merry Christmas!</textarea></div>
-<div class="row"><button class="btn red" id="secretToggle">Reveal secret</button><button class="btn secondary" id="secretHide">Hide secret</button></div>
-<div class="status" id="status" aria-live="polite"></div>
+<p class="hint" id="selection">No sticker selected.</p>
 </div>
-</section>
-<section id="preview" class="preview-panel">
-<div class="panel">
-<div class="preview-top"><h2 style="margin:0">🎁 Live Preview</h2><span class="hint">Your card updates as you edit</span></div>
-<div class="stage"><div class="card-shell"><div class="card" id="card">
-<div class="lights" id="lights"></div><div class="snow" id="snow"></div>
-<div class="card-content" id="cardContent">
-<div class="to" id="previewTo">Dear Friend</div><h2 id="previewHeading">Merry Christmas!</h2><div class="message" id="previewMessage">May your days be filled with love, laughter and the magic of Christmas. Wishing you a joyful holiday season!</div><div class="from" id="previewFrom">With love</div>
-</div><div class="secret" id="secretPreview"></div>
-</div></div></div>
-<div class="toolbar"><button class="btn" id="previewOpen">Open / close animation</button><button class="btn secondary" id="previewSecret">Show / hide secret</button></div>
+
+<div class="group">
+<h3>4. Secret Christmas wish 💌</h3>
+<div class="field">
+<label for="secretInput">Hidden message</label>
+<input id="secretInput" maxlength="120" placeholder="Write a secret wish...">
 </div>
-<div class="panel" id="export">
-<h2>📩 Save and share</h2>
-<div class="row"><button class="btn gold" id="download">⬇ Download PNG</button><button class="btn" id="share">Share card</button></div>
-<div class="row" style="margin-top:8px"><button class="btn secondary" id="saveDraft">Save draft</button><button class="btn secondary" id="loadDraft">Load draft</button><button class="btn red" id="reset">Reset all</button></div>
-<div class="field"><label><input id="includeSecret" type="checkbox" checked> Include secret message in downloaded PNG</label></div>
-<div class="status" id="exportStatus" aria-live="polite"></div>
-<small class="hint">PNG export includes your selected template, text alignment, colours, decorations, and optional secret message. Snowfall and twinkling lights are animations; the downloaded PNG is a still image.</small>
+<div class="row">
+<button class="secondary" id="reveal">Reveal</button>
+<button class="secondary" id="hide">Hide</button>
 </div>
-</section>
 </div>
+
+</aside>
 </main>
-<footer>Made with festive cheer · Christmas Wonderland 3.0</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
 <script>
 "use strict";
-const $=id=>document.getElementById(id);
-const templates=[
-{name:"Classic Christmas",bg:"#174b38",text:"#fff8e9",head:"#ffe3a0"},
-{name:"Santa's Magic",bg:"#9d2634",text:"#fff4e8",head:"#ffe0a0"},
-{name:"Winter Wonderland",bg:"#315b7b",text:"#ffffff",head:"#e6f5ff"},
-{name:"Elegant Christmas",bg:"#25243b",text:"#fff8e9",head:"#e8cf91"},
-{name:"Candy Christmas",bg:"#f4e6d8",text:"#783044",head:"#b52e3c"},
-{name:"Christmas Night",bg:"#101e3b",text:"#f6f2ff",head:"#f4d78e"},
-{name:"Golden Celebration",bg:"#60451f",text:"#fff8e8",head:"#ffe19a"},
-{name:"Snowy Village",bg:"#dce9e7",text:"#244638",head:"#a52c3a"}
-];
-const backgrounds=[
-{bg:"#174b38",text:"#fff8e9",head:"#ffe3a0",label:"Pine"},
-{bg:"#9d2634",text:"#fff4e8",head:"#ffe0a0",label:"Berry"},
-{bg:"#315b7b",text:"#ffffff",head:"#e6f5ff",label:"Ice"},
-{bg:"#25243b",text:"#fff8e9",head:"#e8cf91",label:"Midnight"},
-{bg:"#f4e6d8",text:"#783044",head:"#b52e3c",label:"Candy"},
-{bg:"#60451f",text:"#fff8e8",head:"#ffe19a",label:"Gold"},
-{bg:"#dce9e7",text:"#244638",head:"#a52c3a",label:"Snow"},
-{bg:"#45314f",text:"#fff8f0",head:"#f3d4a0",label:"Plum"}
-];
-const stickerSet=["🎄","⭐","❄️","🎅","🔔","🎁","🦌","🍬","⛄","🕯️","❤️","🧦","🛷","✨","🍪","🏠","🌟","🎀"];
-let stickers=[],selected=null,snowOn=true,lightsOn=true,history=[],historyIndex=-1,historyTimer=null,drag=null;
-let currentTemplate=0;
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function snapshot(){return JSON.stringify({fields:["recipient","heading","message","sender","font","size","align","bgColor","textColor","headColor","secretText"].reduce((o,k)=>(o[k]=$(k).value,o),{}),stickers,snowOn,lightsOn,currentTemplate});}
-function record(){const s=snapshot();if(history[historyIndex]===s)return;history=history.slice(0,historyIndex+1);history.push(s);if(history.length>60)history.shift();historyIndex=history.length-1;updateHistoryButtons();}
-function scheduleRecord(){clearTimeout(historyTimer);historyTimer=setTimeout(record,350);}
-function updateHistoryButtons(){$("undo").disabled=historyIndex<=0;$("redo").disabled=historyIndex>=history.length-1;}
-function restore(s){const d=JSON.parse(s);Object.keys(d.fields).forEach(k=>{if($(k))$(k).value=d.fields[k];});stickers=d.stickers||[];snowOn=d.snowOn;lightsOn=d.lightsOn;currentTemplate=d.currentTemplate||0;selected=null;renderAll();updateHistoryButtons();}
-function undo(){if(historyIndex>0){historyIndex--;restore(history[historyIndex]);}}
-function redo(){if(historyIndex<history.length-1){historyIndex++;restore(history[historyIndex]);}}
-function setStatus(t){$("status").textContent=t;}
-function renderTemplates(){$("templates").innerHTML=templates.map((t,i)=>`<button class="template ${i===currentTemplate?"active":""}" data-template="${i}"><b>${esc(t.name)}</b><br><span style="display:inline-block;width:100%;height:9px;border-radius:6px;margin-top:7px;background:${t.bg}"></span></button>`).join("");}
-function applyTemplate(i){currentTemplate=i;const t=templates[i];$("bgColor").value=t.bg;$("textColor").value=t.text;$("headColor").value=t.head;renderTemplates();updatePreview();record();}
-function renderBackgrounds(){$("backgrounds").innerHTML=backgrounds.map((b,i)=>`<button class="swatch" title="${b.label}" aria-label="${b.label} background" data-bg="${i}" style="background:${b.bg}"></button>`).join("");}
-function renderStickers(){$("stickers").innerHTML=stickerSet.map((s,i)=>`<button class="sticker" data-sticker="${i}" aria-label="Add ${s}">${s}</button>`).join("");}
-function addSticker(symbol){const item={id:Date.now()+Math.random(),symbol,x:25+Math.random()*50,y:25+Math.random()*50,size:38,rotation:0,color:"#ffffff"};stickers.push(item);selected=item.id;renderDecorations();record();}
-function renderDecorations(){
-  document.querySelectorAll(".decor").forEach(n=>n.remove());
-  stickers.forEach(item=>{const el=document.createElement("div");el.className="decor"+(item.id===selected?" selected":"");el.textContent=item.symbol;el.dataset.id=item.id;el.style.left=item.x+"%";el.style.top=item.y+"%";el.style.fontSize=item.size+"px";el.style.color=item.color;el.style.transform=`translate(-50%,-50%) rotate(${item.rotation}deg)`;el.style.textShadow="0 2px 4px #0006";$("card").appendChild(el);});
-  renderLayers();syncStickerControls();
+
+const $ = id => document.getElementById(id);
+const card = $("card");
+
+const themes = {
+classic:["#fff9e9","#f0d8ae","#273a30","#a32e3d","#c49a56"],
+berry:["#fff0f2","#f4cbd2","#4a1c2b","#a32242","#c66b7a"],
+forest:["#eff8e9","#cfe5c8","#183c2b","#176344","#6c9b6b"],
+midnight:["#e8efff","#b9c8e9","#182a50","#263d83","#758bc1"],
+candy:["#fff4f5","#f6d6eb","#4c2443","#bb386c","#d18ba9"],
+ice:["#f0fbff","#ccecf4","#183b4b","#176d91","#72b8c8"],
+gold:["#fff7d8","#e9c978","#49351b","#9a5a13","#c18c32"],
+plum:["#f8efff","#d9c8eb","#3d294e","#743c8e","#a47abd"]
+};
+
+const fields = ["recipient","heading","message","sender"];
+
+let decorations = [];
+let selected = -1;
+let history = [];
+let historyIndex = -1;
+let drag = null;
+let secretShown = false;
+let snowEnabled = true;
+let lightsEnabled = true;
+
+function toast(message) {
+ const t = $("toast");
+ t.textContent = message;
+ t.style.display = "block";
+ clearTimeout(toast.timer);
+ toast.timer = setTimeout(()=>t.style.display="none",2200);
 }
-function renderLayers(){$("layers").innerHTML=stickers.length?stickers.map((s,i)=>`<div class="layer-item"><span>${esc(s.symbol)} Decoration ${i+1}</span><button class="btn secondary" data-select="${s.id}" style="padding:5px 8px">Select</button></div>`).join(""):'<small class="hint">No decorations added yet.</small>';}
-function syncStickerControls(){const s=stickers.find(x=>x.id===selected);$("stickerColor").disabled=!s;$("stickerSize").disabled=!s;$("stickerRotate").disabled=!s;$("front").disabled=!s;$("back").disabled=!s;$("removeSticker").disabled=!s;if(s){$("stickerColor").value=s.color;$("stickerSize").value=s.size;$("stickerSizeOut").value=s.size;$("stickerRotate").value=s.rotation;$("rotateOut").value=s.rotation;}}
-function updatePreview(){
- $("previewTo").textContent=$("recipient").value;$("previewHeading").textContent=$("heading").value;$("previewMessage").textContent=$("message").value;$("previewFrom").textContent=$("sender").value;
- const card=$("card");card.style.background=$("bgColor").value;card.style.color=$("textColor").value;$("previewMessage").style.color=$("textColor").value;$("previewMessage").style.fontFamily=$("font").value;$("previewMessage").style.fontSize=$("size").value+"px";$("previewMessage").style.textAlign=$("align").value;$("cardContent").style.textAlign=$("align").value;$("previewHeading").style.color=$("headColor").value;$("previewHeading").style.fontFamily=$("font").value;$("previewTo").style.color=$("textColor").value;$("previewFrom").style.color=$("headColor").value;$("sizeOut").value=$("size").value;
- $("secretPreview").textContent=$("secretText").value;$("snowToggle").textContent="❄ Snowfall: "+(snowOn?"ON":"OFF");$("lightsToggle").textContent="✦ Lights: "+(lightsOn?"ON":"OFF");
- $("snow").style.display=snowOn?"block":"none";$("lights").style.display=lightsOn?"flex":"none";
+
+function getState() {
+ return {
+  values:fields.map(id=>$(id).value),
+  theme:card.dataset.theme || "classic",
+  font:$("font").value,
+  size:$("size").value,
+  alignment:$("alignment").value,
+  decorations:decorations.map(d=>({...d})),
+  secret:$("secretInput").value,
+  secretShown
+ };
 }
-function renderEffects(){$("snow").innerHTML="";for(let i=0;i<22;i++){const f=document.createElement("span");f.className="flake";f.textContent="❄";f.style.left=(Math.random()*100)+"%";f.style.fontSize=(8+Math.random()*12)+"px";f.style.animationDuration=(5+Math.random()*7)+"s";f.style.animationDelay=(-Math.random()*10)+"s";$("snow").appendChild(f);}
- $("lights").innerHTML=Array.from({length:12},(_,i)=>`<i style="animation-delay:${i*.13}s"></i>`).join("");}
-function renderAll(){renderTemplates();renderDecorations();updatePreview();renderEffects();}
-function selectedItem(){return stickers.find(s=>s.id===selected);}
-function moveLayer(dir){const i=stickers.findIndex(s=>s.id===selected);if(i<0)return;const j=Math.max(0,Math.min(stickers.length-1,i+dir));[stickers[i],stickers[j]]=[stickers[j],stickers[i]];renderDecorations();record();}
-function canvasRoundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.closePath();}
-function drawWrapped(ctx,text,x,y,maxWidth,lineHeight,align,maxLines=8){cons
+
+function saveDraft() {
+ try {
+  localStorage.setItem("christmasWonderland4",JSON.stringify(getState()));
+ } catch(e) {}
+}
+
+function checkpoint() {
+ const snapshot=JSON.stringify(getState());
+ if(history[historyIndex]===snapshot) return;
+ history=history.slice(0,historyIndex+1);
+ history.push(snapshot);
+ if(history.length>40) history.shift();
+ historyIndex=history.length-1;
+ saveDraft();
+}
+
+function render() {
+ $("pRecipient").textContent="For "+($("recipient").value.trim()||"someone special");
+ $("pTitle").textContent=$("heading").value||"Merry Christmas!";
+ $("pMessage").textContent=$("message").value;
+ $("pSender").textContent="With love, "+($("sender").value||"Your Name");
+ $("pMessage").style.fontFamily=$("font").value;
+ $("pMessage").style.fontSize=$("size").value+"px";
+ card.style.textAlign=$("alignment").value;
+ saveDraft();
+}
+
+function setTheme(name,record=true) {
+ const t=themes[name]||themes.classic;
+ card.dataset.theme=name;
+ card.style.background=`linear-gradient(140deg,${t[0]},${t[1]})`;
+ card.style.color=t[2];
+ $("pTitle").style.color=t[3];
+ card.style.setProperty("--trim",t[4]);
+ card.style.setProperty("--themeHeading",t[3]);
+ card.style.setProperty("--themeInk",t[2]);
+ card.style.setProperty("--themeBorder",t[4]);
+ if(record) checkpoint();
+}
+
+function renderDecorations() {
+ card.querySelectorAll(".sticker").forEach(el=>el.remove());
+
+ decorations.forEach((d,i)=>{
+  const el=document.createElement("div");
+  el.className="sticker"+(i===selected?" selected":"");
+  el.textContent=d.emoji;
+  el.style.left=d.x+"%";
+  el.style.top=d.y+"%";
+  el.style.fontSize=d.size+"px";
+  el.style.rotate=d.rotation+"deg";
+  el.dataset.index=i;
+  card.appendChild(el);
+ });
+
+ $("selection").textContent=selected>=0
+ ? "Selected: "+decorations[selected].emoji
+ : "No sticker selected.";
+}
+
+function addSticker(emoji) {
+ decorations.push({
+  emoji,
+  x:20+Math.random()*60,
+  y:20+Math.random()*55,
+  size:38,
+  rotation:0
+ });
+ selected=decorations.length-1;
+ $("stickerSize").value=38;
+ renderDecorations();
+ checkpoint();
+}
+
+function restoreState(s) {
+ if(!s) return;
+ fields.forEach((id,i)=>$(id).value=s.values?.[i]??"");
+ $("font").value=s.font||"Georgia,serif";
+ $("size").value=s.size||20;
+ $("alignment").value=s.alignment||"center";
+ $("secretInput").value=s.secret||"";
+ decorations=Array.isArray(s.decorations)?s.decorations.map(d=>({...d})):[];
+ selected=-1;
+ setTheme(s.theme||"classic",false);
+ secretShown=!!s.secretShown;
+ render();
+ renderDecorations();
+ if(secretShown) showSecret(false);
+ else hideSecret(false);
+}
+
+fields.forEach(id=>{
+ $(id).addEventListener("input",()=>{
+  render();
+  checkpoint();
+ });
+});
+
+["font","size","alignment"].forEach(id=>{
+ $(id).addEventListener("input",()=>{
+  render();
+  checkpoint();
+ });
+});
+
+$("themes").addEventListener("click",e=>{
+ const b=e.target.closest("[data-theme]");
+ if(b) {
+  setTheme(b.dataset.theme);
+  render();
+ }
+});
+
+$("stickerPicker").addEventListener("click",e=>{
+ const b=e.target.closest("[data-emoji]");
+ if(b) addSticker(b.dataset.emoji);
+});
+
+/* Dragging uses document-level pointer listeners.
+   The sticker element is not replaced during a drag. */
+card.addEventListener("pointerdown",e=>{
+ const el=e.target.closest(".sticker");
+ if(!el) return;
+
+ selected=Number(el.dataset.index);
+ const rect=card.getBoundingClientRect();
+
+ drag={
+  index:selected,
+  pointerId:e.pointerId,
+  rect
+ };
+
+ renderDecorations();
+ const active=card.querySelector('.sticker[data-index="'+selected+'"]');
+ try { active?.setPointerCapture(e.pointerId); } catch(e) {}
+ e.preventDefault();
+});
+
+document.addEventListener("pointermove",e=>{
+ if(!drag || e.pointerId!==drag.pointerId) return;
+
+ const d=decorations[drag.index];
+ const r=drag.rect;
+
+ d.x=Math.max(5,Math.min(95,(e.clientX-r.left)/r.width*100));
+ d.y=Math.max(5,Math.min(95,(e.clientY-r.top)/r.height*100));
+
+ const el=card.querySelector('.sticker[data-index="'+drag.index+'"]');
+
+ if(el) {
+  el.style.left=d.x+"%";
+  el.style.top=d.y+"%";
+ }
+});
+
+document.addEventListener("pointerup",e=>{
+ if(drag && e.pointerId===drag.pointerId) {
+  drag=null;
+  renderDecorations();
+  checkpoint();
+ }
+});
+
+$("stickerSize").addEventListener("input",()=>{
+ if(selected<0) return;
+ decorations[selected].size=Number($("stickerSize").value);
+ const el=card.querySelector('.sticker[data-index="'+selected+'"]');
+ if(el) el.style.fontSize=decorations[selected].size+"px";
+});
+$("stickerSize").addEventListener("change",checkpoint);
+
+$("rotate").onclick=()=>{
+ if(selected<0) return toast("Select a sticker first");
+ decorations[selected].rotation=(decorations[selected].rotation+15)%360;
+ renderDecorations();
+ checkpoint();
+};
+
+function reorderSticker(direction) {
+ if(selected<0) return toast("Select a sticker first");
+ const next=selected+direction;
+ if(next<0||next>=decorations.length) return;
+ const item=decorations.splice(selected,1)[0];
+ decorations.splice(next,0,item);
+ selected=next;
+ renderDecorations();
+ checkpoint();
+}
+$("front").onclick=()=>reorderSticker(1);
+$("back").onclick=()=>reorderSticker(-1);
+
+$("remove").onclick=()=>{
+ if(selected<0) return toast("Select a sticker first");
+ decorations.splice(selected,1);
+ selected=-1;
+ renderDecorations();
+ checkpoint();
+};
+
+$("clear").onclick=()=>{
+ decorations=[];
+ selected=-1;
+ renderDecorations();
+ checkpoint();
+};
+
+function showSecret(save=true) {
+ const msg=$("secretInput").value.trim();
+ if(!msg) return toast("Write a secret wish first");
+ secretShown=true;
+ let el=card.querySelector(".secret");
+ if(!el) {
+  el=document.createElement("div");
+  el.className="secret";
+  card.appendChild(el);
+ }
+ el.textContent="💌 "+msg;
+ if(save) checkpoint();
+}
+
+function hideSecret(save=true) {
+ secretShown=false;
+ card.querySelector(".secret")?.remove();
+ if(save) checkpoint();
+}
+
+$("reveal").onclick=()=>showSecret();
+$("hide").onclick=()=>hideSecret();
+
+$("secretInput").addEventListener("input",()=>{
+ if(secretShown) showSecret(false);
+ saveDraft();
+});
+
+$("open").onclick=()=>{
+ card.classList.add("opening");
+ setTimeout(()=>card.classList.remove("opening"),650);
+};
+
+function toggleSnow() {
+ snowEnabled=!snowEnabled;
+ $("snow").style.display=snowEnabled?"block":"none";
+ $("snowToggle").textContent="❄ Snow: "+(snowEnabled?"ON":"OFF");
+}
+$("snowToggle").onclick=toggleSnow;
+
+function toggleLights() {
+ lightsEnabled=!lightsEnabled;
+ $("lights").style.display=lightsEnabled?"block":"none";
+ $("lightToggle").textContent="💡 Lights: "+(lightsEnabled?"ON":"OFF");
+}
+$("lightToggle").onclick=toggleLights;
+
+$("surprise").onclick=()=>{
+ const headings=[
+  "Merry Christmas!",
+  "Season's Greetings!",
+  "Joy to the World!",
+  "Warm Christmas Wishes!"
+ ];
+ const wishes=[
+  "May your home sparkle with laughter and your heart glow with hope.",
+  "Wishing you peace, kindness and magical memories this Christmas.",
+  "Sending warm hugs, bright smiles and festive cheer!",
+  "May every little moment bring you happiness this holiday season."
+ ];
+
+ $("heading").value=headings[Math.floor(Math.random()*headings.length)];
+ $("message").value=wishes[Math.floor(Math.random()*wishes.length)];
+ $("recipient").value="someone wonderful";
+ $("sender").value="With warm wishes";
+
+ const names=Object.keys(themes);
+ setTheme(names[Math.floor(Math.random()*names.length)],false);
+ render();
+ checkpoint();
+ toast("Your surprise design is ready!");
+};
+
+$("undo").onclick=()=>{
+ if(historyIndex<=0) return toast("Nothing to undo");
+ historyIndex--;
+ restoreState(JSON.parse(history[historyIndex]));
+};
+
+$("redo").onclick=()=>{
+ if(historyIndex>=history.length-1) return toast("Nothing to redo");
+ historyIndex++;
+ restoreState(JSON.parse(history[historyIndex]));
+};
+
+$("reset").onclick=()=>{
+ if(!confirm("Reset your card and decorations?")) return;
+
+ fields.forEach((id,i)=>{
+  $(id).value=[
+   "someone special",
+   "Merry Christmas!",
+   "May your days be filled with love, laughter and beautiful memories.",
+   "Your Name"
+  ][i];
+ });
+
+ $("font").value="Georgia,serif";
+ $("size").value=20;
+ $("alignment").value="center";
+ $("secretInput").value="";
+ decorations=[];
+ selected=-1;
+ hideSecret(false);
+ setTheme("classic",false);
+ render();
+ renderDecorations();
+ checkpoint();
+ toast("Card reset!");
+};
+
+/* Snow generation */
+function createSnow() {
+ const fragment=document.createDocumentFragment();
+
+ for(let i=0;i<30;i++) {
+  const flake=document.createElement("span");
+  flake.className="flake";
+  flake.textContent="❄";
+  flake.style.left=Math.random()*100+"%";
+  flake.style.animationDuration=(5+Math.random()*7)+"s";
+  flake.style.animationDelay=(-Math.random()*10)+"s";
+  flake.style.fontSize=(8+Math.random()*9)+"px";
+  flake.style.opacity=.4+Math.random()*.6;
+  fragment.appendChild(flake);
+ }
+
+ $("snow").appendChild(fragment);
+}
+
+/* PNG export */
+function rounded(ctx,x,y,w,h,r) {
+ ctx.beginPath();
+ if(ctx.roundRect) ctx.roundRect(x,y,w,h,r);
+ else ctx.rect(x,y,w,h);
+ ctx.fill();
+}
+
+function drawWrapped(ctx,text,x,y,maxWidth,lineHeight) {
+ const words=String(text).split(/\s+/);
+ let line="";
+ let lineY=y;
+
+ for(const word of words) {
+  const test=line?line+" "+word:word;
+
+  if(ctx.measureText(test).width>maxWidth && line) {
+   ctx.fillText(line,x,lineY);
+   line=word;
+   lineY+=lineHeight;
+  } else {
+   line=test;
+  }
+ }
+
+ if(line) ctx.fillText(line,x,lineY);
+}
+
+async function create
